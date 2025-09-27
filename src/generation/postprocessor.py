@@ -11,13 +11,10 @@ def clean_cv_content(content: str) -> str:
     Returns:
         Cleaned CV content with thinking tags removed and trailing commentary stripped
     """
-    # Remove thinking tags like 
-    content = re.sub(r'', '', content, flags=re.DOTALL)
+    # Remove ALL text before and including the first occurrence of </think>
+    content = re.sub(r'^.*?</think>', '', content, flags=re.DOTALL)
     
-    # Remove ALL content after the last --- separator (including the separator itself)
-    parts = content.split('---')
-    if len(parts) > 1:
-        # Keep everything up to (but not including) the last --- separator
-        content = '---'.join(parts[:-1]).rstrip()
+    # Remove everything after and including the very last instance of '---'
+    content = re.sub(r'(?s)---(?!.*---).*$', '', content)
     
     return content.strip()
