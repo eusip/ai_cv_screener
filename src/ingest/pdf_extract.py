@@ -1,43 +1,60 @@
 """PDF extraction utilities."""
 
-from typing import List, Dict, Any
-from pathlib import Path
+import fitz  # PyMuPDF
+from typing import List
 
 
-class PDFExtractor:
-    """Extractor for PDF CVs."""
+def extract_text_by_page(pdf_path: str) -> list[str]:
+    """Extract text from a PDF file by page.
     
-    def __init__(self):
-        """Initialize the PDF extractor."""
-        pass
-    
-    def extract_text(self, pdf_path: str) -> str:
-        """Extract text from a PDF file.
+    Args:
+        pdf_path: Path to the PDF file
         
-        Args:
-            pdf_path: Path to the PDF file
-            
-        Returns:
-            Extracted text
-        """
-        # TODO: Implement PDF text extraction
-        return f"Extracted text from {pdf_path}"
+    Returns:
+        List of text extracted from each page
+    """
+    doc = fitz.open(pdf_path)
+    pages_text = []
     
-    def extract_structured_data(self, pdf_path: str) -> Dict[str, Any]:
-        """Extract structured data from a PDF CV.
+    for page_num in range(len(doc)):
+        page = doc.load_page(page_num)
+        text = page.get_text()
+        pages_text.append(text)
+    
+    doc.close()
+    return pages_text
+
+
+def extract_text(pdf_path: str) -> str:
+    """Extract all text from a PDF file.
+    
+    Args:
+        pdf_path: Path to the PDF file
         
-        Args:
-            pdf_path: Path to the PDF file
-            
-        Returns:
-            Structured CV data
-        """
-        # TODO: Implement structured data extraction
-        return {
-            "name": "John Doe",
-            "email": "john.doe@example.com",
-            "phone": "+1 555 123 4567",
-            "experience": [],
-            "education": [],
-            "skills": []
-        }
+    Returns:
+        All text extracted from the PDF
+    """
+    doc = fitz.open(pdf_path)
+    text = ""
+    
+    for page_num in range(len(doc)):
+        page = doc.load_page(page_num)
+        text += page.get_text() + "\n"
+    
+    doc.close()
+    return text
+
+
+def page_count(pdf_path: str) -> int:
+    """Get the number of pages in a PDF file.
+    
+    Args:
+        pdf_path: Path to the PDF file
+        
+    Returns:
+        Number of pages in the PDF
+    """
+    doc = fitz.open(pdf_path)
+    count = len(doc)
+    doc.close()
+    return count
