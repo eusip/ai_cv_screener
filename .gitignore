@@ -1,0 +1,25 @@
+# venvs
+.venv/
+.env
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+
+# build
+dist/
+build/
+
+# data artifacts
+var/chroma/
+data/pdf/*.pdf
+data/md/*.md
+data/img/*
+
+# local
+.DS_Store
+.aider*

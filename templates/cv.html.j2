@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{{ name }} - Curriculum Vitae</title>
+    <link rel="stylesheet" href="cv.css">
+</head>
+<body>
+    <div class="cv-container">
+        <header>
+            <h1>{{ name }}</h1>
+            <div class="contact-info">
+                {% if email %}<p>Email: {{ email }}</p>{% endif %}
+                {% if phone %}<p>Phone: {{ phone }}</p>{% endif %}
+                {% if location %}<p>Location: {{ location }}</p>{% endif %}
+                {% if website %}<p>Website: {{ website }}</p>{% endif %}
+            </div>
+        </header>
+
+        {% if summary %}
+        <section class="summary">
+            <h2>Professional Summary</h2>
+            <p>{{ summary }}</p>
+        </section>
+        {% endif %}
+
+        {% if experience %}
+        <section class="experience">
+            <h2>Work Experience</h2>
+            {% for job in experience %}
+            <div class="job">
+                <h3>{{ job.title }} - {{ job.company }}</h3>
+                <p class="date">{{ job.start_date }} - {{ job.end_date or 'Present' }}</p>
+                <p class="location">{{ job.location }}</p>
+                <ul>
+                    {% for responsibility in job.responsibilities %}
+                    <li>{{ responsibility }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if education %}
+        <section class="education">
+            <h2>Education</h2>
+            {% for degree in education %}
+            <div class="degree">
+                <h3>{{ degree.degree }} in {{ degree.field }}</h3>
+                <p class="institution">{{ degree.institution }}</p>
+                <p class="date">{{ degree.start_date }} - {{ degree.end_date }}</p>
+                {% if degree.gpa %}
+                <p>GPA: {{ degree.gpa }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        {% if skills %}
+        <section class="skills">
+            <h2>Skills</h2>
+            <ul>
+                {% for skill in skills %}
+                <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+    </div>
+</body>
+</html>

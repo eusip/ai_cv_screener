@@ -1,0 +1,79 @@
+[build-system]
+requires = ["poetry-core>=1.9.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+name = "ai-cv-screener"
+version = "0.1.0"
+description = "AI-powered CV screener (RAG over generated CVs)"
+authors = ["Your Name <you@example.com>"]
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.10,<3.13"
+openai = ">=1.40,<2"
+pydantic-settings = "^2.5.2"
+python-dotenv = "^1.0.1"
+pyyaml = "^6.0.2"
+Faker = ">=25,<26"
+jinja2 = "^3.1.4"
+markdown-it-py = "^3.0.0"
+weasyprint = ">=61,<62"
+pymupdf = ">=1.24.9,<1.25"
+langchain-text-splitters = "^0.2.2"
+chromadb = ">=0.5.4,<0.6"
+torch = ">=2.4,<2.6"
+transformers = ">=4.51,<5"
+accelerate = ">=0.34,<0.37"
+huggingface-hub = ">=0.24,<0.26"
+sentencepiece = "^0.2.0"
+gradio = ">=4.42,<5"
+chainlit = ">=1.1.0,<2"
+nicegui = ">=1.4.0,<2"
+uvicorn = ">=0.30,<0.31"
+
+[tool.poetry.group.dev.dependencies]
+ruff = ">=0.6,<0.7"
+pytest = ">=8.2,<9"
+
+# Optional: also include PEP 621 metadata so `uv sync` can work without export
+[project]
+name = "ai-cv-screener"
+version = "0.1.0"
+requires-python = ">=3.10,<3.13"
+description = "AI-powered CV screener (RAG over generated CVs)"
+authors = [{name = "Your Name", email = "you@example.com"}]
+readme = "README.md"
+
+[project.optional-dependencies]
+main = [
+  "openai>=1.40,<2",
+  "pydantic-settings>=2.5.2",
+  "python-dotenv>=1.0.1",
+  "pyyaml>=6.0.2",
+  "Faker>=25,<26",
+  "jinja2>=3.1.4",
+  "markdown-it-py>=3.0.0",
+  "weasyprint>=61,<62",
+  "pymupdf>=1.24.9,<1.25",
+  "langchain-text-splitters>=0.2.2",
+  "chromadb>=0.5.4,<0.6",
+  "torch>=2.4,<2.6",
+  "transformers>=4.51,<5",
+  "accelerate>=0.34,<0.37",
+  "huggingface-hub>=0.24,<0.26",
+  "sentencepiece>=0.2.0",
+  "gradio>=4.42,<5",
+  "chainlit>=1.1.0,<2",
+  "nicegui>=1.4.0,<2",
+  "uvicorn>=0.30,<0.31"
+]
+dev = [
+  "ruff>=0.6,<0.7",
+  "pytest>=8.2,<9"
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
