@@ -104,4 +104,4 @@ class PDFRenderer:
             output_path: Path to save the PDF
         """
         # TODO: Implement PDF rendering
-        print(f"Rendering PDF to {output_path}")        print(f"Rendering PDF to {output_path}")
+        print(f"Rendering PDF to {output_path}")

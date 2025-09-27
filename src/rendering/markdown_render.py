@@ -41,4 +41,4 @@ class MarkdownRenderer:
             Rendered Markdown CV
         """
         # TODO: Implement Markdown rendering
-        return "# CV\n\nThis is a placeholder CV."        return "# CV\n\nThis is a placeholder CV."
+        return "# CV\n\nThis is a placeholder CV."
