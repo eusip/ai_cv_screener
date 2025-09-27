@@ -26,12 +26,14 @@ chromadb = ">=0.5.4,<0.6"
 torch = ">=2.4,<2.6"
 transformers = ">=4.51,<5"
 accelerate = ">=0.34,<0.37"
-huggingface-hub = ">=0.24,<0.26"
+huggingface-hub = ">=0.30.0,<1.0"
 sentencepiece = "^0.2.0"
 gradio = ">=4.42,<5"
-chainlit = ">=1.1.0,<2"
-nicegui = ">=1.4.0,<2"
-uvicorn = ">=0.30,<0.31"
+chainlit = "1.1.0,<2.0.0"
+nicegui = "2.0.0,<3.0.0"
+fastapi = "0.110.1,<0.111.0"
+# Use compatible uvicorn version
+uvicorn = "0.25.0,<0.26.0"
 
 [tool.poetry.group.dev.dependencies]
 ruff = ">=0.6,<0.7"
@@ -62,12 +64,13 @@ main = [
   "torch>=2.4,<2.6",
   "transformers>=4.51,<5",
   "accelerate>=0.34,<0.37",
-  "huggingface-hub>=0.24,<0.26",
+  "huggingface-hub>=0.30.0,<1.0",
   "sentencepiece>=0.2.0",
   "gradio>=4.42,<5",
-  "chainlit>=1.1.0,<2",
-  "nicegui>=1.4.0,<2",
-  "uvicorn>=0.30,<0.31"
+  "chainlit>=1.1.0,<2.0.0",
+  "nicegui>=2.0.0,<3.0.0",
+  "fastapi>=0.110.1,<0.111.0",
+  "uvicorn>=0.25.0,<0.26.0"
 ]
 dev = [
   "ruff>=0.6,<0.7",
