@@ -1,14 +1,15 @@
 """RAG pipeline for CV querying."""
 
+import logging
 from typing import List, Optional
+
+from src.config import Settings
+from src.llm.lmstudio_client import LMStudioClient
+from src.llm.prompts import format_context, question_to_instruction, rag_system_prompt
 from src.llm.qwen3_embedder import Qwen3Embedder
 from src.llm.qwen3_reranker import Qwen3Reranker
 from src.store.chroma_store import ChromaStore
-from src.llm.lmstudio_client import LMStudioClient
-from src.config import Settings
-from src.types import Retrieved, Chunk, Answer, SourceRef
-from src.llm.prompts import rag_system_prompt, question_to_instruction, format_context
-import logging
+from src.types import Answer, Chunk, Retrieved, SourceRef
 
 
 class RAGPipeline:
@@ -145,7 +146,8 @@ class RAGPipeline:
         response = self.llm.chat(messages, model=self.settings.llm_chat_model)
         answer_text = response["text"]
 
-undefined<think>" in answer_text and "</think>" in answer_text:
+        # Remove reasoning text wrapped in <think> tags
+        if "<think>" in answer_text and "</think>" in answer_text:
             # Find the end of the last </think> tag
             end_think_idx = answer_text.rfind("</think>")
             if end_think_idx != -1:
