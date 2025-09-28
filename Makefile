@@ -101,23 +101,23 @@ macos-prereqs:
 
 doctor:
 	$(RUN) python - <<'PY'
-import os, sys
-print("Python:", sys.version)
-try:
-    import torch
-    print("Torch:", torch.__version__)
-    print("MPS available:", getattr(getattr(torch.backends, "mps", None), "is_available", lambda: False)())
-except Exception as e:
-    print("Torch check failed:", e)
-try:
-    import transformers as t
-    print("Transformers:", t.__version__)
-except Exception as e:
-    print("Transformers check failed:", e)
-try:
-    import chromadb
-    print("Chroma:", chromadb.__version__)
-except Exception as e:
-    print("Chroma check failed:", e)
-print("INFERENCE_DEVICE =", os.getenv("INFERENCE_DEVICE"))
-PY
+	import os, sys
+	print("Python:", sys.version)
+	try:
+	    import torch
+	    print("Torch:", torch.__version__)
+	    print("MPS available:", getattr(getattr(torch.backends, "mps", None), "is_available", lambda: False)())
+	except Exception as e:
+	    print("Torch check failed:", e)
+	try:
+	    import transformers as t
+	    print("Transformers:", t.__version__)
+	except Exception as e:
+	    print("Transformers check failed:", e)
+	try:
+	    import chromadb
+	    print("Chroma:", chromadb.__version__)
+	except Exception as e:
+	    print("Chroma check failed:", e)
+	print("INFERENCE_DEVICE =", os.getenv("INFERENCE_DEVICE"))
+	PY
