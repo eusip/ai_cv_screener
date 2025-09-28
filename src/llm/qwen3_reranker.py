@@ -23,7 +23,7 @@ class Qwen3Reranker:
         self.batch_size = batch_size
 
         # Load model
-        self.model = CrossEncoder(self.model_name, device=self.device)
+        self.model = CrossEncoder(self.model_name, device=self.device, trust_remote_code=True)
 
     def score(self, query: str, docs: List[str]) -> List[float]:
         """Score documents based on their relevance to the query.
@@ -39,7 +39,18 @@ class Qwen3Reranker:
         pairs = [[query, doc] for doc in docs]
 
         # Get scores from the model
-        scores = self.model.predict(pairs, batch_size=self.batch_size, convert_to_numpy=True)
+        # Handle padding issue by processing one at a time if needed
+        try:
+            scores = self.model.predict(pairs, batch_size=self.batch_size, convert_to_numpy=True)
+        except ValueError as e:
+            if "Cannot handle batch sizes > 1 if no padding token is defined" in str(e):
+                # Process one at a time
+                scores = []
+                for pair in pairs:
+                    score = self.model.predict([pair], batch_size=1, convert_to_numpy=True)
+                    scores.append(score[0] if isinstance(score, (list, np.ndarray)) else score)
+            else:
+                raise e
 
         # Convert to list of floats
         if isinstance(scores, np.ndarray):
